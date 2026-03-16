@@ -1,0 +1,37 @@
+###############################################################################
+# Cloudflare Zero Trust – Configuration
+#
+# Copy this file:  cp terraform.tfvars.example terraform.tfvars
+# Then fill in your values below.
+#
+# IMPORTANT: Never commit terraform.tfvars to version control.
+###############################################################################
+
+# ── Required ─────────────────────────────────────────────────────────────────
+
+cloudflare_api_token = "<YOUR_API_TOKEN>"
+account_id           = "<YOUR_ACCOUNT_ID>"
+okta_idp_id          = "<YOUR_OKTA_IDP_UUID>"
+
+# ── Device Posture Integration UUIDs ─────────────────────────────────────────
+# Find at: Zero Trust > Devices > Device Posture
+okta_idp_id          = "<YOUR_OKTA_IDP_UUID>"
+warp_posture_id   = "<YOUR_WARP_POSTURE_UUID>"
+tanium_posture_id = "<YOUR_TANIUM_POSTURE_UUID>"   # leave "" if not using Tanium
+
+# ── Geo Restrictions (override defaults if needed) ───────────────────────────
+
+# local_country_codes    = ["SG", "MY"]
+# overseas_country_codes = ["IN", "ID", "VN"]
+
+# ── Device Posture Settings (override defaults if needed) ────────────────────
+
+# macos_min_version      = "15.7.0"
+# windows_min_version    = "10.0.0"
+# posture_check_schedule = "5m"
+
+# ── Access Policy – Team Names (override defaults if needed) ─────────────────
+# Each entry creates a compliance access policy bound to the appropriate
+# baseline group. Add or remove team names to match your IdP groups.
+
+# team_names = ["VENDORS", "OVERSEAS-STAFF", "CLOUD TEAM", "FINANCE TEAM", "NETWORK TEAM", "HR TEAM"]
